@@ -5,6 +5,8 @@ import numpy as np
 import pandas as pd
 from matplotlib import pyplot as plt
 
+from .shared import add_state_changes_to_plot
+
 
 def clock_deviation(all_data: pd.DataFrame) -> BinaryIO:
     """
@@ -27,13 +29,15 @@ def clock_deviation(all_data: pd.DataFrame) -> BinaryIO:
     )
     residuals = centered_timestamps - slope * centered_index
 
+    add_state_changes_to_plot(all_data)
+
     plt.figure(figsize=(11, 8.5))
     plt.plot(sample_index, residuals, marker=",", color="black", linestyle="None")
     plt.axhline(0, color="tab:red", linestyle="--")
     plt.xlabel("Sample Index")
     plt.ylabel("Timestamp Residual (µs)")
     plt.title(
-        "Clock Deviation from Linear Timestamp Fit (mean timestep of {slope:.2f} µs)"
+        f"Clock Deviation from Linear Timestamp Fit (mean timestep of {slope:.2f} µs)"
     )
     plt.grid(True)
 
