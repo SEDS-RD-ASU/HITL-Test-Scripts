@@ -9,6 +9,9 @@ from .test__state_machine_stays_in_pad_state import (
 from .test__firmware_does_not_declare_apogee import (
     test__firmware_does_not_declare_apogee,
 )
+from .test__transition_from_boost_to_coast import (
+    test__transition_from_boost_to_coast,
+)
 
 
 def run_test_scripts(data):
@@ -23,6 +26,9 @@ def run_test_scripts(data):
             data
         ),
         "Firmware does not declare apogee when vertical acceleration is greater than 2G within the last 5 ticks": test__firmware_does_not_declare_apogee(
+            data
+        ),
+        "State machine transitions from Boost to Coast when acceleration less than threshold for more than 5 ticks": test__transition_from_boost_to_coast(
             data
         ),
     }
