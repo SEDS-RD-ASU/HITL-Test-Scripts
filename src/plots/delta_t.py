@@ -81,6 +81,7 @@ def delta_t(all_data: pd.DataFrame) -> BinaryIO:
     # Save the plot to a BytesIO object
     img_buffer = BytesIO()
     plt.savefig(img_buffer, format="png", bbox_inches="tight")
+    plt.clf()  # Clear the current figure
     img_buffer.seek(0)
 
     return img_buffer

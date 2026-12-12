@@ -1,6 +1,8 @@
 import pandas as pd
 from matplotlib import pyplot as plt
 
+from src.shared_types import FlightState
+
 cmap = plt.get_cmap("tab10")
 
 
@@ -15,5 +17,5 @@ def add_state_changes_to_plot(all_data: pd.DataFrame):
             linestyle="--",
             alpha=0.5,
             color=cmap(i % cmap.N),
-            label=f"{row['flight_state']}",
+            label=f"{FlightState(row['flight_state']).name}",
         )
