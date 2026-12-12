@@ -38,8 +38,8 @@ if __name__ == "__main__":
     logger.info("Checking test outputs...")
     tests_results = run_test_scripts(data)
     message = "\n".join(
-        f"*{test_name}*: **{'PASS' if result[0] else 'FAIL'}**"
-        + (f" — __{result[1]}__" if result[1] else "")
+        f"{test_name}: {'PASS' if result[0] else '**FAIL**'}"
+        + (f" — *{result[1]}*" if result[1] else "")
         for test_name, result in tests_results.items()
     )
 
