@@ -22,7 +22,7 @@ def test__state_machine_goes_to_boost_state(data: pd.DataFrame) -> tuple[bool, s
 
     # Get num ticks before the first Boost state
     start_index = max(0, first_boost_index - num_ticks)
-    accel_data = data.loc[start_index:first_boost_index, "acc_z"]
+    accel_data = data.loc[start_index:first_boost_index, "acc_x"]
 
     # Check if all accel_data values are above the threshold
     if (accel_data > accel_thres).all():

@@ -29,7 +29,7 @@ def test__firmware_does_not_declare_apogee(data: pd.DataFrame) -> tuple[bool, st
 
     # Get num ticks before the first APOGEE state
     start_index = first_apogee_index - num_ticks
-    accel_data = data.loc[start_index:first_apogee_index, "acc_z"]
+    accel_data = data.loc[start_index:first_apogee_index, "acc_x"]
 
     # Check if all accel_data values are above the threshold
     if (accel_data < accel_thres).all():

@@ -29,7 +29,7 @@ def test__transition_from_boost_to_coast(data: pd.DataFrame) -> tuple[bool, str]
 
     # Get num ticks before the first COAST_BOOSTER state
     start_index = first_coast_booster_index - num_ticks
-    accel_data = data.loc[start_index:first_coast_booster_index, "acc_z"]
+    accel_data = data.loc[start_index:first_coast_booster_index, "acc_x"]
 
     # Check if all accel_data values are above the threshold
     if (accel_data < accel_thres).all():
