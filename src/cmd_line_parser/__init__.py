@@ -62,7 +62,7 @@ parser.add_argument(
     "--data-path",
     type=pathlib.Path,
     default=default_data_path,
-    help="The path to the fake data file. Defaults to scratchy_flight_data.csv.",
+    help=f"The path to the fake data file. Defaults to {default_data_path}. Options: {data_files}",
 )
 parser.add_argument(
     "--dump-path",
