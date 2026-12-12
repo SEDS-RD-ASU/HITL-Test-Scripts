@@ -6,6 +6,9 @@ from .test__state_machine_goes_to_boost_state import (
 from .test__state_machine_stays_in_pad_state import (
     test__state_machine_stays_in_pad_state,
 )
+from .test__firmware_does_not_declare_apogee import (
+    test__firmware_does_not_declare_apogee,
+)
 
 
 def run_test_scripts(data):
@@ -17,6 +20,9 @@ def run_test_scripts(data):
             data
         ),
         "State Machine goes to BOOST State at 3g for 5ticks": test__state_machine_goes_to_boost_state(
+            data
+        ),
+        "Firmware does not declare apogee when vertical acceleration is greater than 2G within the last 5 ticks": test__firmware_does_not_declare_apogee(
             data
         ),
     }
