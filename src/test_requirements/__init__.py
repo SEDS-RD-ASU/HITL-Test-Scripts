@@ -12,6 +12,9 @@ from .test__firmware_does_not_declare_apogee import (
 from .test__transition_from_boost_to_coast import (
     test__transition_from_boost_to_coast,
 )
+from .test__time_between_ticks_is_never_more_than import (
+    test__time_between_ticks_is_never_more_than,
+)
 
 
 def run_test_scripts(data):
@@ -29,6 +32,9 @@ def run_test_scripts(data):
             data
         ),
         "State machine transitions from Boost to Coast when acceleration less than threshold for more than 5 ticks": test__transition_from_boost_to_coast(
+            data
+        ),
+        "Time between ticks is never more than 1/250 sec": test__time_between_ticks_is_never_more_than(
             data
         ),
     }
