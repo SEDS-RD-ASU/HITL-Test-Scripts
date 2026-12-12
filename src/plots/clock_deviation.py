@@ -5,6 +5,7 @@ import pandas as pd
 from matplotlib import pyplot as plt
 
 from src.shared_types import FlightState
+from .shared import add_state_changes_to_plot
 
 def clock_deviation(all_data: pd.DataFrame) -> BinaryIO:
     """
@@ -31,15 +32,8 @@ def clock_deviation(all_data: pd.DataFrame) -> BinaryIO:
         linestyle="-",
         label="Zero Deviation",
     )
-    # show all the flight state changes and the new state name
-    for i, (idx, row) in enumerate(state_changes.iterrows()):
-        plt.axvline(
-            x=row["timestamp"],
-            linestyle="--",
-            alpha=0.5,
-            color=cmap(i % cmap.N),
-            label=f"{FlightState(row['flight_state']).name}",
-        )
+    add_state_changes_to_plot(all_data)
+   
     plt.xlabel("Timestamp (ms)")
     plt.ylabel("Clock Deviation (ms)")
     plt.title("Clock Deviation Over Time")

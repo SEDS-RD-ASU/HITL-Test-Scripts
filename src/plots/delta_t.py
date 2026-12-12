@@ -5,8 +5,7 @@ import pandas as pd
 from matplotlib import pyplot as plt
 
 from src.shared_types import FlightState
-
-cmap = plt.get_cmap("tab10")
+from .shared import add_state_changes_to_plot, cmap
 
 
 def delta_t(all_data: pd.DataFrame) -> BinaryIO:
@@ -17,7 +16,6 @@ def delta_t(all_data: pd.DataFrame) -> BinaryIO:
     data = all_data.copy()
     data["delta_t"] = data["timestamp"].diff()
     data = data[["timestamp", "delta_t"]].dropna()
-    state_changes = all_data[~all_data["flight_state"].duplicated()]
 
     plt.figure(figsize=(11, 8.5))
     plt.plot(
@@ -72,15 +70,7 @@ def delta_t(all_data: pd.DataFrame) -> BinaryIO:
             zorder=3,
         )
 
-    # show all the flight state changes and the new state name
-    for i, (idx, row) in enumerate(state_changes.iterrows()):
-        plt.axvline(
-            x=row["timestamp"],
-            linestyle="--",
-            alpha=0.5,
-            color=cmap(i % cmap.N),
-            label=f"{FlightState(row['flight_state']).name}",
-        )
+    add_state_changes_to_plot(all_data)
 
     plt.xlabel("Timestamp")
     plt.ylabel("Time Difference (µs)")

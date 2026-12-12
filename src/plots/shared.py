@@ -1,0 +1,19 @@
+import pandas as pd
+from matplotlib import pyplot as plt
+
+cmap = plt.get_cmap("tab10")
+
+
+def add_state_changes_to_plot(all_data: pd.DataFrame):
+    """
+    Add vertical lines to the plot for each flight state change.
+    """
+    state_changes = all_data[~all_data["flight_state"].duplicated()]
+    for i, (idx, row) in enumerate(state_changes.iterrows()):
+        plt.axvline(
+            x=row["timestamp"],
+            linestyle="--",
+            alpha=0.5,
+            color=cmap(i % cmap.N),
+            label=f"{row['flight_state']}",
+        )
